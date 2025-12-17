@@ -49,17 +49,28 @@
 </section>
 
 <!-- ================= ACTIONS ================= -->
-<section class="actions">
-    <a href="/recipes/new" class="btn primary">➕ Add New Recipe</a>
-    <a href="/recipes/search" class="btn secondary">🔍 Search Recipes</a>
-</section>
+<section class="action-buttons">
+    <section class="actions">
+        <a href="/recipes/new" class="btn primary">➕ Add New Recipe</a>
+        <a href="/recipes/search" class="btn secondary">🔍 Search Recipes</a>
+    </section>
 
-<!-- ================= FILTERS ================= -->
-<section class="filters">
-    <button class="filter-btn">All Recipes</button>
-    <button class="filter-btn">❤️ Favorites Only</button>
-    <button class="filter-btn">🥗 Easy Recipes</button>
-    <button class="filter-btn">⏱ Quick Meals (≤30 mins)</button>
+    <section class="sort">
+        <form method="GET" action="/home">
+            <label for="sort">Sort by:</label>
+            <select name="sort" id="sort" onchange="this.form.submit()">
+                <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest First</option>
+                <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>Oldest First</option>
+                <option value="title" <%= sort === 'title' ? 'selected' : '' %>>Title (A-Z)</option>
+                <option value="rating" <%= sort === 'rating' ? 'selected' : '' %>>Rating (Highest)</option>
+                <option value="time" <%= sort === 'time' ? 'selected' : '' %>>Total Time (Shortest)</option>
+            </select>
+
+            <% if (search) { %>
+                <input type="hidden" name="search" value="<%= search %>">
+            <% } %>
+        </form>
+    </section>
 </section>
 
 <!-- ================= RECIPES ================= -->
@@ -110,22 +121,8 @@
 </section>
 <% } %>
 </main>
-<!-- ================= SORT ================= -->
-<section class="sort">
-    <form method="GET" action="/home" style="display: inline;">
-        <label for="sort">Sort by:</label>
-        <select name="sort" id="sort" onchange="this.form.submit()">
-            <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest First</option>
-            <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>Oldest First</option>
-            <option value="title" <%= sort === 'title' ? 'selected' : '' %>>Title (A-Z)</option>
-            <option value="rating" <%= sort === 'rating' ? 'selected' : '' %>>Rating (Highest)</option>
-            <option value="time" <%= sort === 'time' ? 'selected' : '' %>>Total Time (Shortest)</option>
-        </select>
-        <% if (search) { %>
-            <input type="hidden" name="search" value="<%= search %>">
-        <% } %>
-    </form>
-</section>
+
+
 
 
 </body>

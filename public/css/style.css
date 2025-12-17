@@ -153,28 +153,7 @@ img {
     margin-bottom: 30px;
 }
 
-/* =========================
-   FILTERS
-========================= */
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 35px;
-}
 
-.filter-btn {
-    padding: 8px 16px;
-    border-radius: 20px;
-    border: 1px solid #ddd;
-    background: #fff;
-    cursor: pointer;
-    font-size: 0.9rem;
-}
-
-.filter-btn:hover {
-    background: #f9f9f9;
-}
 
 /* =========================
    GRID
@@ -335,16 +314,31 @@ form label {
     margin-top: 15px;
     display: block;
 }
-
-/* =========================
-   ACTION BUTTONS
-========================= */
+/* //action-buttons */
 .action-buttons {
-    margin-top: 35px;
     display: flex;
-    gap: 15px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
     flex-wrap: wrap;
 }
+
+.actions {
+    display: flex;
+    gap: 15px;
+}
+
+.sort {
+    display: flex;
+    align-items: center;
+}
+
+.sort label {
+    margin-right: 8px;
+    font-weight: 600;
+}
+
+
 
 /* =========================
    RESPONSIVE
@@ -357,19 +351,4 @@ form label {
     .actions {
         flex-direction: column;
     }
-}
-.sort {
-    margin: 20px 0;
-    text-align: center;
-}
-
-.sort label {
-    margin-right: 10px;
-    font-weight: bold;
-}
-
-.sort select {
-    padding: 5px 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
 }
