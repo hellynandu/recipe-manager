@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Recipes</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .search-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            margin: 50px auto;
+        }
+        .search-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .search-form input, .search-form select {
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .search-form input:focus, .search-form select:focus {
+            border-color: #ff7043;
+        }
+        .search-form button {
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+        }
+        .results-section {
+            margin-top: 50px;
+        }
+        .recipe-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+            display: flex;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .recipe-image {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+        .recipe-content {
+            padding: 20px;
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🔍 Search Recipes</h1>
+        <nav class="navbar">
+            <a href="/home">Home</a>
+            <a href="/recipes/new">Add Recipe</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="search-container">
+            <h2>Find Your Perfect Recipe</h2>
+            <p>Search by title, ingredients, or description to discover delicious meals.</p>
+            <form action="/recipes/search" method="get" class="search-form">
+                <input type="text" name="q" placeholder="e.g., chicken curry, vegan pasta..." value="<%= typeof req !== 'undefined' ? req.query.q || '' : '' %>">
+
+                <select name="category">
+                    <option value="">All Categories</option>
+                    <% categories.forEach(cat => { %>
+                        <option value="<%= cat._id %>" <%= typeof req !== 'undefined' && req.query.category === cat._id.toString() ? 'selected' : '' %>><%= cat.icon %> <%= cat.name %></option>
+                    <% }) %>
+                </select>
+
+                <select name="difficulty">
+                    <option value="">Any Difficulty</option>
+                    <option value="Easy" <%= typeof req !== 'undefined' && req.query.difficulty === 'Easy' ? 'selected' : '' %>>Easy</option>
+                    <option value="Medium" <%= typeof req !== 'undefined' && req.query.difficulty === 'Medium' ? 'selected' : '' %>>Medium</option>
+                    <option value="Hard" <%= typeof req !== 'undefined' && req.query.difficulty === 'Hard' ? 'selected' : '' %>>Hard</option>
+                </select>
+
+                <input type="number" name="maxTime" placeholder="Max cooking time in minutes" value="<%= typeof req !== 'undefined' ? req.query.maxTime || '' : '' %>">
+
+                <button type="submit" class="btn primary">Search</button>
+            </form>
+        </div>
+
+        <% if (hasQuery) { %>
+        <div class="results-section">
+            <h2>Found <%= recipes.length %> recipes</h2>
+            <% if (recipes.length > 0) { %>
+                <% recipes.forEach(recipe => { %>
+                    <div class="recipe-card">
+                        <img src="<%= recipe.imageUrl || '/images/placeholder.jpg' %>" alt="<%= recipe.title %>" class="recipe-image">
+                        <div class="recipe-content">
+                            <h3><%= recipe.title %></h3>
+                            <p class="category"><%= recipe.category?.icon || '🍽️' %> <%= recipe.category?.name || 'Uncategorized' %></p>
+                            <p>⏱ <%= (recipe.prepTime || 0) + (recipe.cookTime || 0) %> mins | 🔥 <%= recipe.difficulty %></p>
+                            <div class="rating">
+                                <% for (let i = 1; i <= 5; i++) { %>
+                                    <%= i <= Math.round(recipe.rating || 0) ? '⭐' : '☆' %>
+                                <% } %>
+                            </div>
+                            <a href="/recipes/<%= recipe._id %>" class="btn view-btn">View Recipe</a>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p>No recipes found. Try different filters.</p>
+            <% } %>
+        </div>
+        <% } %>
+    </main>
+</body>
+</html>

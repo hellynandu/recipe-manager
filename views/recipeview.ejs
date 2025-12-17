@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= recipe.title %></title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="header">
+<h1><%= recipe.title %></h1>
+<div class="recipe-header-info">
+<span class="category-badge"><%= recipe.category?.icon || '🍽️' %> <%= recipe.category?.name || 'Uncategorized' %></span>
+<button class="favorite-btn" onclick="toggleFavorite()"><%= recipe.isFavorite ? '❤️' : '🤍' %></button>
+<a href="/home" class="btn secondary">Back</a>
+</div>
+</header>
+<main class="container">
+ <img src="<%= recipe.imageUrl || '/images/placeholder.jpg' %>" alt="<%= recipe.title %>" class="recipe-image-full">
+ <div class="quick-info"><br><br>
+<span>⏱️ Prep Time: <%= recipe.prepTime || 0 %> mins</span>
+<span>🍳 Cook Time: <%= recipe.cookTime || 0 %> mins</span>
+<span>⏰ Total: <%= (recipe.prepTime || 0) + (recipe.cookTime || 0) %> mins</span>
+<span>🍽️ Servings: <%= recipe.servings %></span>
+<span>📊 Difficulty: <%= recipe.difficulty %></span>
+</div>
+<div class="rating-section">
+<div class="current-rating">
+<% for (let i=1; i<=5; i++) { %>
+<%= i <= Math.round(recipe.rating || 0) ? '⭐' : '☆' %>
+<% } %>
+(<%= recipe.ratingCount || 0 %> ratings)
+</div>
+<div class="rate-buttons">
+<span>Rate this recipe:</span>
+<form action="/recipes/<%= recipe._id %>/rate" method="POST" style="display:inline;">
+    <% for (let i=1; i<=5; i++) { %>
+        <button name="rating" value="<%= i %>" type="submit"><%= '⭐'.repeat(i) %></button>
+    <% } %>
+</form>
+</div>
+</div>
+
+    <div class="description">
+        <p><%= recipe.description %></p>
+    </div>
+
+<div class="ingredients-list">
+<h3>Ingredients</h3>
+<ul>
+<% recipe.ingredients.forEach(ingredient => { %>
+<li><%= ingredient %></li>
+<% }) %>
+</ul>
+</div>
+
+    <div class="cooking-steps">
+        <h3>Cooking Steps</h3>
+        <ol>
+            <% recipe.steps.forEach(step => { %>
+                <li><%= step %></li>
+            <% }) %>
+        </ol>
+    </div>
+
+    <div class="action-buttons">
+        <a href="/recipes/<%= recipe._id %>/edit" class="btn primary">✏️ Edit Recipe</a>
+        <form action="/recipes/<%= recipe._id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Delete this recipe?')">
+            <button type="submit" class="btn danger">🗑️ Delete Recipe</button>
+        </form>
+    </div>
+</main>
+
+<script>
+const recipeId = '<%= recipe._id %>';
+
+function toggleFavorite() {
+    fetch(`/recipes/${recipeId}/favorite`, { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+            const btn = document.querySelector('.favorite-btn');
+            btn.textContent = data.isFavorite ? '❤️' : '🤍';
+        })
+        .catch(err => alert('Error toggling favorite'));
+}
+</script>
+
+</body>
+</html>

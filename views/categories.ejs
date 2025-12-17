@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Categories</title>
+</head>
+<body>
+    <h1>Categories</h1>
+
+    <form action="/home" method="GET">
+        <select name="category" onchange="this.form.submit()">
+            <option value="">Select a category</option>
+            <% categories.forEach(cat => { %>
+                <option value="<%= cat._id %>"><%= cat.icon %> <%= cat.name %></option>
+            <% }) %>
+        </select>
+    </form>
+
+    <a href="/home">Back Home</a>
+</body>
+</html>

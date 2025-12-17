@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Recipe</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>✏️ Edit Recipe</h1>
+</header>
+
+<main class="container">
+<form action="/recipe/<%= recipe._id %>" method="POST" enctype="multipart/form-data">
+    <!-- <input type="hidden" name="_method" value="PUT"> -->
+
+    <label className="">Title *</label>
+    <input type="text" name="title" value="<%= recipe.title %>" required><br><br>
+
+    <label>Description *</label>
+    <textarea name="description" required><%= recipe.description %></textarea><br><br>
+
+    <label>Category *</label>
+    <select name="category" required>
+        <% categories.forEach(cat => { %>
+            <option value="<%= cat._id %>" <%= recipe.category && recipe.category._id.equals(cat._id) ? 'selected' : '' %>>
+                <%= cat.icon %> <%= cat.name %>
+            </option>
+        <% }) %>
+    </select><br><br>
+
+    <!-- INGREDIENTS -->
+    <h3>Ingredients</h3>
+    <div id="ingredients-container">
+        <% recipe.ingredients.forEach(ingredient => { %>
+            <input type="text" name="ingredients[]" value="<%= ingredient %>" required>
+        <% }) %>
+    </div>
+    <button type="button" onclick="addIngredient()">+ Add Ingredient</button><br><br>
+
+    <!-- STEPS -->
+    <h3>Steps</h3>
+    <div id="steps-container">
+        <% recipe.steps.forEach(step => { %>
+            <textarea name="steps[]" required><%= step %></textarea>
+        <% }) %>
+    </div>
+    <button type="button" onclick="addStep()">+ Add Step</button><br><br>
+
+    <!-- TIMES -->
+    <label>Prep Time (mins)</label>
+    <input type="number" name="prepTime" value="<%= recipe.prepTime || '' %>"><br><br>
+
+    <label>Cook Time (mins)</label>
+    <input type="number" name="cookTime" value="<%= recipe.cookTime || '' %>"><br><br>
+
+    <label>Servings</label>
+    <input type="number" name="servings" value="<%= recipe.servings || '' %>"><br><br>
+
+    <label>Difficulty</label>
+    <select name="difficulty">
+        <option <%= recipe.difficulty === 'Easy' ? 'selected' : '' %>>Easy</option>
+        <option <%= recipe.difficulty === 'Medium' ? 'selected' : '' %>>Medium</option>
+        <option <%= recipe.difficulty === 'Hard' ? 'selected' : '' %>>Hard</option>
+    </select><br><br>
+
+    <label>Current Recipe Image</label><br>
+    <img src="<%= recipe.imageUrl || '/images/placeholder.jpg' %>" alt="Current Image" style="max-width: 200px;"><br><br>
+
+    <label>Upload New Recipe Image (leave blank to keep current)</label>
+    <input type="file" name="image" accept="image/*">
+    <br><br>
+    <button class="btn primary" type="submit">Update Recipe</button>
+    <a href="/recipe/<%= recipe._id %>" class="btn secondary">Cancel</a>
+</form>
+</main>
+
+<script>
+function addIngredient() {
+    const div = document.createElement('input');
+    div.name = "ingredients[]";
+    document.getElementById('ingredients-container').appendChild(div);
+}
+
+function addStep() {
+const div = document.createElement('textarea');
+div.name = "steps[]";
+document.getElementById('steps-container').appendChild(div);
+}
+</script>
+
+</body>
+</html>

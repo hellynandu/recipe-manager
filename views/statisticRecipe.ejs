@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Statistics</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="header">
+    <h1>📊 Recipe Statistics</h1>
+    <nav class="navbar">
+        <a href="/home">Home</a>
+        <a href="/recipes/new">Add Recipe</a>
+        <a href="/recipes/search">Search</a>
+    </nav>
+</header>
+<main class="container">
+    <section class="stats-overview">
+        <h2>Overview</h2>
+        <div class="stat-cards">
+            <div class="stat-card">
+                <h3>Total Recipes</h3>
+                <p><%= totalRecipes %></p>
+            </div>
+            <div class="stat-card">
+                <h3>Categories Used</h3>
+                <p><%= usedCategories %></p>
+            </div>
+            <div class="stat-card">
+                <h3>Avg Prep Time</h3>
+                <p><%= avgPrep %> mins</p>
+            </div>
+            <div class="stat-card">
+                <h3>Avg Cook Time</h3>
+                <p><%= avgCook %> mins</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="category-breakdown">
+        <h2>Recipes by Category</h2>
+        <ul>
+            <% Object.keys(categoryCounts).forEach(cat => { %>
+                <li><%= cat %>: <%= categoryCounts[cat] %> recipes</li>
+            <% }) %>
+        </ul>
+    </section>
+
+    <section class="difficulty-distribution">
+        <h2>Difficulty Distribution</h2>
+        <ul>
+            <li>Easy: <%= difficultyCounts.Easy %></li>
+            <li>Medium: <%= difficultyCounts.Medium %></li>
+            <li>Hard: <%= difficultyCounts.Hard %></li>
+        </ul>
+    </section>
+
+    <section class="top-rated">
+        <h2>Top Rated Recipes</h2>
+        <% if (topRated.length > 0) { %>
+            <% topRated.forEach(recipe => { %>
+                <div class="recipe-item">
+                    <img src="<%= recipe.imageUrl %>" alt="<%= recipe.title %>" style="width: 100px;">
+                    <h3><%= recipe.title %></h3>
+                    <p>Rating: <%= recipe.rating.toFixed(1) %> ⭐</p>
+                    <a href="/recipes/<%= recipe._id %>">View</a>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>No recipes yet.</p>
+        <% } %>
+    </section>
+
+    <section class="newest-recipes">
+        <h2>Newest Recipes</h2>
+        <% if (newest.length > 0) { %>
+            <% newest.forEach(recipe => { %>
+                <div class="recipe-item">
+                    <img src="<%= recipe.imageUrl %>" alt="<%= recipe.title %>" style="width: 100px;">
+                    <h3><%= recipe.title %></h3>
+                    <p>Added: <%= new Date(recipe.createdAt).toLocaleDateString() %></p>
+                    <a href="/recipes/<%= recipe._id %>">View</a>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>No recipes yet.</p>
+        <% } %>
+    </section>
+</main>
+</body>
+</html>

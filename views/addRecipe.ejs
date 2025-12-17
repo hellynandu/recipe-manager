@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Recipe</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>➕ Add New Recipe</h1>
+</header>
+
+<main class="container">
+<form action="/recipes" method="POST" enctype="multipart/form-data">
+
+    <label>Title *</label>
+    <input type="text" name="title" required><br><br>
+
+
+    <label>Description *</label>
+    <textarea name="description" required></textarea><br><br>
+
+    <label>Category *</label>
+    <select name="category" required>
+        <% categories.forEach(cat => { %>
+            <option value="<%= cat._id %>">
+                <%= cat.icon %> <%= cat.name %>
+            </option>
+        <% }) %>
+    </select><br><br>
+
+    <!-- INGREDIENTS -->
+    <h3>Ingredients</h3>
+    <div id="ingredients-container">
+        <input type="text" name="ingredients[]" required>
+    </div>
+    <button type="button" onclick="addIngredient()">+ Add Ingredient</button><br><br>
+
+    <!-- STEPS -->
+    <h3>Steps</h3>
+    <div id="steps-container">
+        <textarea name="steps[]" required></textarea>
+    </div>
+    <button type="button" onclick="addStep()">+ Add Step</button><br><br>
+
+    <!-- TIMES -->
+    <label>Prep Time (mins)</label>
+    <input type="number" name="prepTime"><br><br>
+
+    <label>Cook Time (mins)</label>
+    <input type="number" name="cookTime"><br><br>
+
+    <label>Servings</label>
+    <input type="number" name="servings"><br><br>
+
+    <label>Difficulty</label>
+    <select name="difficulty">
+        <option>Easy</option>
+        <option>Medium</option>
+        <option>Hard</option>
+    </select><br><br>
+
+    <label>Recipe Image *</label>
+    <input type="file" name="image" accept="image/*" required>
+    <br><br>
+    <button class="btn primary" type="submit">Save Recipe</button>
+    <a href="/home" class="btn secondary">Cancel</a>
+</form>
+</main>
+
+<script>
+function addIngredient() {
+    const div = document.createElement('input');
+    div.name = "ingredients[]";
+    document.getElementById('ingredients-container').appendChild(div);
+}
+
+function addStep() {
+    const div = document.createElement('textarea');
+    div.name = "steps[]";
+    document.getElementById('steps-container').appendChild(div);
+}
+</script>
+
+</body>
+</html>
